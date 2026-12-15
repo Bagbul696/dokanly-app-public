@@ -9,9 +9,19 @@ designed to run at zero monthly cost on free-tier cloud services.
 
 **Live demo store:** https://dokanlyapp.pages.dev/s/bagbul-shops
 
-| Online storefront | Khata (credit book) | Bcoin rewards |
-|---|---|---|
-| ![Storefront](screenshots/storefront.png) | ![Khata](screenshots/khata.png) | ![Bcoin rewards](screenshots/manage-store.png) |
+## Screenshots
+
+### The App
+
+| Billing (New Bill) | Khata (credit book) | Add to Khata | Bcoin rewards |
+|---|---|---|---|
+| ![Billing](screenshots/app-billing.png) | ![Khata](screenshots/app-khata.png) | ![Add to Khata](screenshots/app-add-khata.png) | ![Bcoin rewards](screenshots/app-bcoin.png) |
+
+### Online Store
+
+| Store home | Products |
+|---|---|
+| ![Store home](screenshots/store-top.png) | ![Products](screenshots/store-products.png) |
 
 ## Features
 
