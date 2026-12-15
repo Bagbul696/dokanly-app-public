@@ -13,9 +13,13 @@ designed to run at zero monthly cost on free-tier cloud services.
 
 ### The App
 
-| Billing (New Bill) | Khata (credit book) | Add to Khata | Bcoin rewards |
+| Home | Billing (New Bill) | Add Item | Tools |
 |---|---|---|---|
-| ![Billing](screenshots/app-billing.png) | ![Khata](screenshots/app-khata.png) | ![Add to Khata](screenshots/app-add-khata.png) | ![Bcoin rewards](screenshots/app-bcoin.png) |
+| ![Home](screenshots/app-home.png) | ![Billing](screenshots/app-billing.png) | ![Add Item](screenshots/app-add-item.png) | ![Tools](screenshots/app-tools.png) |
+
+| Khata (credit book) | Add to Khata | Bcoin rewards |  |
+|---|---|---|---|
+| ![Khata](screenshots/app-khata.png) | ![Add to Khata](screenshots/app-add-khata.png) | ![Bcoin rewards](screenshots/app-bcoin.png) |  |
 
 ### Online Store
 
