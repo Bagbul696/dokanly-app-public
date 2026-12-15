@@ -1,3 +1,5 @@
+<p align="center"><img src="screenshots/logo.png" width="120" alt="Dokanly logo"></p>
+
 # Dokanly — Billing, Khata & Online Shop for Small Businesses
 
 Dokanly is a complete shop-management system built for small shopkeepers in
