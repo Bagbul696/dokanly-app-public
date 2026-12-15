@@ -9,6 +9,8 @@ designed to run at zero monthly cost on free-tier cloud services.
 
 **Live demo store:** https://dokanlyapp.pages.dev/s/bagbul-shops
 
+**Download Android app:** https://github.com/Bagbul696/dokanly-app-public/releases/latest
+
 ## Screenshots
 
 ### The App
@@ -79,8 +81,8 @@ signing key. Nothing in this repo contains the original shop's keys or data.
    running `node tools/build.mjs`.
 3. **Build & deploy** — `npm test`, then `node tools/build.mjs`, then deploy
    `site/_worker.js` to Cloudflare Pages (the built worker is git-ignored;
-   CI builds it). The included `.github/workflows/deploy.yml` does this if
-   you add these GitHub Actions secrets:
+   CI builds it). GitHub Actions can do this for you if you add a
+   `.github/workflows/deploy.yml` workflow and these Actions secrets:
    - `CLOUDFLARE_API_TOKEN` — Pages edit + KV read
    - `CLOUDFLARE_ACCOUNT_ID`
    - `CLOUDFLARE_KV_NAMESPACE_ID` — KV namespace holding a
@@ -89,8 +91,8 @@ signing key. Nothing in this repo contains the original shop's keys or data.
    the platform owner and first shop. After that `/setup` is disabled.
 5. **Android app** — generate your own keystore, then add GitHub Actions
    secrets `KEYSTORE_B64` (base64 of the keystore file) and
-   `KEYSTORE_PASSWORD`. The `build-native.yml` workflow builds, tests and
-   releases the APK. Update `config/assetlinks.json` with your key's SHA-256
+   `KEYSTORE_PASSWORD`. A `build-native.yml` GitHub Actions workflow can build, test and
+   release the APK. Update `config/assetlinks.json` with your key's SHA-256
    fingerprint and your own package name if you change it.
 6. **Optional integrations** — Google login, Razorpay, Gmail payment alerts
    (`docs/gmail-alert-setup/`) are configured per shop in Settings with your
