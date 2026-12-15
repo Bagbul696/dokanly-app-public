@@ -1,0 +1,67 @@
+/* Grocery: yellow delivery header, BIG SALE banner, green price pills and ADD buttons (Zepio "FreshNest" style) */
+body.th-grocery{--bg:#ffffff;--hbg:#f7b731;--hfg:#111827;--hline:#f7b731;background:#fff;color:#111}
+.th-grocery .top{background:#f7b731;color:#111;border-bottom:0}
+.th-grocery .brand b{font-weight:800}
+.th-grocery .hlink,.th-grocery .cartbtn,.th-grocery .sbtn{color:#111}
+.th-grocery .thdeliv{background:#f7b731;padding:12px 14px 0}
+.th-grocery .thdeliv b{font-size:20px;font-weight:800;color:#111}
+.th-grocery .thdeliv span{font-size:13px;color:#111}
+.th-grocery .sbar2{background:#f7b731;padding:10px 14px 12px;border-bottom:0}
+.th-grocery .search{border:0;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.th-grocery .thtabs.gtabs{background:#f7b731;justify-content:space-between;padding:6px 10px 0}
+.th-grocery .thtabs.gtabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#111;padding:4px 8px 8px}
+.th-grocery .thtabs.gtabs a span{font-size:16px}
+.th-grocery .thtabs.gtabs a.on{font-weight:700;border-bottom:3px solid #111}
+.th-grocery .wrap{padding-top:0}
+.th-grocery .thsale{background:#f7b731;margin:0 -14px;padding:18px 14px 16px;border-radius:0 0 22px 22px}
+.th-grocery .thsale h1{font-size:30px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #111;letter-spacing:1px}
+.th-grocery .zpromo{background:#fdeec9;border-radius:12px;padding:10px;align-items:center;text-align:center;color:#111}
+.th-grocery .zoff{background:#111;color:#fff;font-size:9px;padding:2px 7px;border-radius:8px}
+.th-grocery .zoff b{background:#1a9e4b;padding:2px 6px;border-radius:8px}
+.th-grocery .zpt{font-size:13px;font-weight:700;color:#111}
+.th-grocery .zpic{background:#fff;border-radius:8px;width:100%}
+.th-grocery .h{font-size:19px;font-weight:800;color:#111}
+.th-grocery .seeall{color:#128a3e}
+.th-grocery .cats{gap:10px}
+.th-grocery .cats a{border:0;background:none;padding:0;font-size:11px;color:#333}
+.th-grocery .cats .catph{width:100%;height:56px;border-radius:10px}
+.th-grocery .cats .ic{width:100%;height:56px;display:grid;place-items:center;background:#f1f1f1;border-radius:10px;font-size:24px}
+.th-grocery .cats small{display:none}
+.th-grocery .card{border:1px solid #e3e3e3;border-radius:12px;padding:8px;background:#fff}
+.th-grocery .card .ph{height:96px;aspect-ratio:auto;border-radius:8px}
+.th-grocery .card .off{display:none}
+.th-grocery .clink .ph{order:0}.th-grocery .prrow{order:1}.th-grocery .nm{order:2}.th-grocery .rtpill{order:3}.th-grocery .amtoff{order:4}.th-grocery .pbs{order:5}.th-grocery .st{order:6}.th-grocery .mdl{order:7}
+.th-grocery .pr{background:#e7f7ec;color:#128a3e;font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px;display:inline-block}
+.th-grocery .prrow s{color:#999;margin-left:4px}
+.th-grocery .nm{font-size:12px;color:#222;min-height:32px;margin-top:2px}
+.th-grocery .rtpill{background:#1a9e4b;color:#fff;font-size:10px;padding:2px 6px;border-radius:5px;width:max-content}
+.th-grocery .rtpill small{color:#d9f2e2}
+.th-grocery .amtoff{color:#128a3e}
+.th-grocery .qa,.th-grocery .zstep{position:absolute;top:82px;right:8px;width:auto;margin:0;min-height:0;z-index:2}
+.th-grocery .qadd,.th-grocery .zadd{width:auto;height:auto;background:#fff;border:1.5px solid #1a9e4b;color:#128a3e;font-weight:700;font-size:12px;padding:5px 14px;border-radius:8px;text-transform:uppercase}
+.th-grocery .qst,.th-grocery .zst{background:#1a9e4b;border-radius:8px;height:30px;width:96px}
+.th-grocery .zst button{height:30px;width:32px}
+.th-grocery .wishbtn{top:12px;right:12px;width:30px;height:30px;font-size:16px}
+.th-grocery.catp .grid{grid-template-columns:1fr;gap:0}
+.th-grocery.catp .card{flex-direction:row;align-items:center;border:0;border-bottom:1px solid #eee;border-radius:0;padding:12px 4px}
+.th-grocery.catp .clink{display:grid;grid-template-columns:60px 1fr;column-gap:12px}
+.th-grocery.catp .ph{grid-column:1;grid-row:1/7;width:60px;height:60px;border-radius:10px}
+.th-grocery.catp .nm,.th-grocery.catp .rtpill,.th-grocery.catp .prrow,.th-grocery.catp .amtoff,.th-grocery.catp .pbs,.th-grocery.catp .st{grid-column:2}
+.th-grocery.catp .nm{order:1}.th-grocery.catp .rtpill{order:2}.th-grocery.catp .amtoff{order:3}.th-grocery.catp .prrow{order:4}
+.th-grocery.catp .qa,.th-grocery.catp .zstep{position:static;margin-left:auto}
+.th-grocery.catp .wishbtn{display:none}
+.th-grocery .gal{border-radius:0;aspect-ratio:4/3;margin:0 -14px}
+.th-grocery .gal img{object-fit:cover}
+.th-grocery .bigprice .pr{font-size:16px;padding:4px 10px}
+.th-grocery .vopt{border-radius:8px}
+.th-grocery .vopt[aria-pressed="true"],.th-grocery .vopt.on,.th-grocery .vopt.sel{border-color:#128a3e;color:#128a3e;background:#e7f7ec;box-shadow:none}
+.th-grocery .btn{background:#128a3e;color:#fff;border-radius:10px}
+.th-grocery .btn.sec{background:#e7f7ec;color:#128a3e}
+.th-grocery .box{border-radius:12px}
+.th-grocery .offer{background:#fdeec9;border-color:#f7b731;color:#111;border-radius:12px}
+.th-grocery .thnav a.on{color:#111}
+.th-grocery .fcart,.th-grocery .stickcart{background:#128a3e;bottom:calc(72px + env(safe-area-inset-bottom))}
+.th-grocery .wafab{bottom:calc(76px + env(safe-area-inset-bottom))}
+.th-grocery #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.th-grocery .foot{padding-bottom:150px}
+@media(min-width:960px){.th-grocery .grid{grid-template-columns:repeat(4,1fr)}}

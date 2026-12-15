@@ -1,0 +1,11 @@
+site/_worker.js
+site/_worker.*.js
+state/
+deploy-tmp/
+.env
+.env.*
+*.keystore
+keystore.b64
+node_modules/
+hashes.json
+deploy.json

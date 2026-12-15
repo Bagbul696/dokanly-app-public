@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Dokanly" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#7F1D2D</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#F3F5F9</item>
+    </style>
+</resources>

@@ -1,0 +1,60 @@
+/* Fashion: white boutique store, centered serif logo, category tabs, full-bleed photo hero (Zepio "Prime Fits" style) */
+body.th-fashion{--bg:#ffffff;--line:#e5e5e5;background:#fff;color:#111}
+.th-fashion .top{background:#fff;color:#111;border-bottom:1px solid #e5e5e5}
+.th-fashion .brand{flex:1;justify-content:center;text-align:center}
+.th-fashion .brand b{font-size:19px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
+.th-fashion .brand .logo{display:none}
+.th-fashion .hlink,.th-fashion .cartbtn,.th-fashion .sbtn{color:#111}
+.th-fashion .sbar2{background:#fff;border-bottom:1px solid #e5e5e5}
+.th-fashion .search{border:1px solid #ddd;border-radius:0}
+.th-fashion .thtabs{justify-content:flex-start;border-bottom:1px solid #e5e5e5;padding:8px 6px 10px}
+.th-fashion .thtabs a{font-size:12px;letter-spacing:2px;color:#666;text-transform:uppercase;padding:2px 12px}
+.th-fashion .wrap{padding-top:0}
+.th-fashion .thhero{height:330px;margin:0 -14px;background:linear-gradient(160deg,#3a3a3a,#111)}
+.th-fashion .zov h1{font-size:30px;font-weight:400}
+.th-fashion .zov .hcta{background:#fff;color:#111;border-radius:0;letter-spacing:2px;font-size:11px;padding:10px 18px;text-transform:uppercase}
+.th-fashion .h{font-size:20px;font-weight:400;color:#111;margin:22px 0 12px}
+.th-fashion .seeall{color:#111;font-size:12px}
+.th-fashion .cats{display:flex;overflow-x:auto;gap:12px;scrollbar-width:none;padding-bottom:4px}.th-fashion .cats::-webkit-scrollbar{display:none}
+.th-fashion .cats a{flex:0 0 76px;border:0;background:none;padding:0;font-size:12px;color:#333;border-radius:0}
+.th-fashion .cats .catph{width:76px;height:76px;border-radius:0}
+.th-fashion .cats .ic{width:76px;height:76px;display:grid;place-items:center;background:#f3efe9;font-size:30px}
+.th-fashion .cats small{display:none}
+.th-fashion .grid{gap:18px 14px}
+.th-fashion .card{border:0;padding:0;background:none;border-radius:0}
+.th-fashion .card .ph{aspect-ratio:3/4;border-radius:0;background:#f6f6f6}
+.th-fashion .offbadge{display:block;position:absolute;top:6px;left:6px;background:#c0392b;color:#fff;font-size:9px;font-weight:700;letter-spacing:.5px;padding:3px 6px;z-index:2}
+.th-fashion .card .off{display:none}
+.th-fashion .nm{font-size:13px;color:#111;min-height:0;margin-top:4px}
+.th-fashion .rtpill{color:#555;font-size:11px}
+.th-fashion .pr{font-size:14px;font-weight:600;color:#111}
+.th-fashion .qa{margin-top:6px;min-height:0}
+.th-fashion .qadd{width:auto;height:auto;border:1px solid #111;color:#111;background:#fff;border-radius:16px;padding:5px 16px;font-size:11px;font-weight:400}
+.th-fashion .qst{background:#111;border-radius:16px;height:30px;width:110px}
+.th-fashion .wishbtn{top:6px;right:8px;width:28px;height:28px;font-size:17px;background:none;box-shadow:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.th-fashion .wishbtn.on{color:#e11d48}
+.th-fashion.catp .grid{grid-template-columns:1fr;gap:0}
+.th-fashion.catp .card{border-bottom:1px solid #eee;padding:12px 0 50px}
+.th-fashion.catp .clink{display:grid;grid-template-columns:64px 1fr;column-gap:12px}
+.th-fashion.catp .ph{grid-column:1;grid-row:1/7;width:64px;height:64px;aspect-ratio:auto}
+.th-fashion.catp .nm,.th-fashion.catp .rtpill,.th-fashion.catp .prrow,.th-fashion.catp .pbs,.th-fashion.catp .st{grid-column:2}
+.th-fashion.catp .qa{position:absolute;left:76px;bottom:12px;margin:0}
+.th-fashion.catp .wishbtn{display:none}
+.th-fashion .gal{border-radius:0;aspect-ratio:4/3;margin:0 -14px;background:#f6f6f6}
+.th-fashion .gal img{object-fit:cover}
+.th-fashion .info h1{font-size:17px;font-weight:400}
+.th-fashion .bigprice .pr{font-size:19px}
+.th-fashion .vopt{border-radius:0;border-color:#bbb;font-weight:400}
+.th-fashion .vopt[aria-pressed="true"],.th-fashion .vopt.on,.th-fashion .vopt.sel{background:#111;color:#fff;border-color:#111;box-shadow:none}
+.th-fashion .btn{background:#111;color:#fff;border-radius:0;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+.th-fashion .btn.sec{background:#fff;color:#111;border:1px solid #111}
+.th-fashion .coinnote{border-radius:0}
+.th-fashion .box{border-radius:0;border-color:#e5e5e5;box-shadow:none}
+.th-fashion input,.th-fashion select,.th-fashion textarea{border-radius:0}
+.th-fashion .offer{background:#111;color:#fff;border:0;border-radius:0}.th-fashion .offer span{color:#ddd}
+.th-fashion .thnav{border-top-color:#e5e5e5}.th-fashion .thnav a.on{color:#111}
+.th-fashion .fcart,.th-fashion .stickcart{background:#111;bottom:calc(72px + env(safe-area-inset-bottom))}
+.th-fashion .wafab{bottom:calc(76px + env(safe-area-inset-bottom))}
+.th-fashion #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.th-fashion .foot{padding-bottom:150px}
+@media(min-width:960px){.th-fashion .grid{grid-template-columns:repeat(4,1fr)}.th-fashion .thhero{height:420px}}

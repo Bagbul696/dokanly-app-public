@@ -1,0 +1,9 @@
+name = "dokanly"
+main = "site/_worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dokanly-app-db"
+database_id = "YOUR_D1_DATABASE_ID"

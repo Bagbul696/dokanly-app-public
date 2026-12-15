@@ -1,0 +1,16 @@
+/* Modern Minimal: white, generous space, large photos, quiet type */
+body.th-modern-minimal{--bg:#ffffff;--line:#eeeeee}
+.th-modern-minimal .wrap{padding:16px 18px 40px}
+.th-modern-minimal .hero{background:none;color:var(--ink);padding:30px 0 18px;border-radius:0;border-bottom:1px solid var(--line);margin:0}
+.th-modern-minimal .hero h1{font-size:30px;font-weight:300;letter-spacing:-.5px}.th-modern-minimal .hero p{color:var(--ink2)}
+.th-modern-minimal .hcta{background:none;color:var(--ink);padding:0;border-bottom:1.5px solid var(--ink);border-radius:0;margin-top:16px}
+.th-modern-minimal .h{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px;color:var(--ink2);margin:34px 0 14px}
+.th-modern-minimal .cats{display:flex;flex-wrap:wrap;gap:6px 18px}.th-modern-minimal .cats a{border:0;background:none;padding:4px 0;flex-direction:row;font-size:14px;color:var(--ink);border-bottom:1px solid transparent}.th-modern-minimal .cats a:hover{border-color:var(--ink)}
+.th-modern-minimal .cats .ic,.th-modern-minimal .cats small{display:none}
+.th-modern-minimal .grid{gap:28px 14px}
+.th-modern-minimal .card{border:0;padding:0;background:none;gap:6px}.th-modern-minimal .card .ph{border-radius:2px;aspect-ratio:4/5;background:#f6f6f6}
+.th-modern-minimal .nm{font-size:14px;color:var(--ink);min-height:0}.th-modern-minimal .pr{font-size:14.5px;font-weight:500}
+.th-modern-minimal .offer{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:22px 0;color:var(--ink)}
+.th-modern-minimal .why>div,.th-modern-minimal .revs figure,.th-modern-minimal .box{border-color:var(--line);box-shadow:none}
+.th-modern-minimal .btn{box-shadow:none}
+@media(min-width:640px){.th-modern-minimal .grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:960px){.th-modern-minimal .grid{grid-template-columns:repeat(4,1fr);gap:40px 24px}.th-modern-minimal .hero{padding:60px 0 34px}.th-modern-minimal .hero h1{font-size:44px}}

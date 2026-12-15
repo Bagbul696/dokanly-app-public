@@ -1,0 +1,51 @@
+{
+  "additionalTrustedOrigins": [],
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "appVersion": "2.0.0",
+  "appVersionCode": 2000,
+  "backgroundColor": "#FFFFFF",
+  "display": "standalone",
+  "enableNotifications": true,
+  "enableSiteSettingsShortcut": true,
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    },
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "fingerprints": [],
+  "fullScopeUrl": "https://dokanlyapp.pages.dev/",
+  "generatorApp": "bubblewrap-cli",
+  "host": "dokanlyapp.pages.dev",
+  "iconUrl": "https://dokanlyapp.pages.dev/icon-512.png",
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "launcherName": "Dokanly",
+  "maskableIconUrl": "https://dokanlyapp.pages.dev/icon-maskable-512.png",
+  "minSdkVersion": 21,
+  "monochromeIconUrl": "https://dokanlyapp.pages.dev/icon-maskable-512.png",
+  "name": "Dokanly",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "orientation": "any",
+  "packageId": "com.bagbulshops.app",
+  "retainedBundles": [],
+  "shortcuts": [],
+  "signingKey": {
+    "alias": "dokanly",
+    "path": "dokanly.keystore"
+  },
+  "splashScreenFadeInDuration": 300,
+  "splashScreenFadeOutDuration": 300,
+  "startUrl": "/app",
+  "themeColor": "#7F1D2D",
+  "themeColorDark": "#000000",
+  "webManifestUrl": "https://dokanlyapp.pages.dev/app.webmanifest"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "dokanly",
+  "version": "2.0.8",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs",
+    "release": "sh tools/release-dokanly.sh",
+    "release:bagbulshops": "node tools/release.mjs"
+  }
+}

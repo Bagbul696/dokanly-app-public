@@ -1,0 +1,65 @@
+/* Food Delivery: orange kitchen store, rating card, round food categories, dish list with ADD on the photo (Zepio "Grubsy" style) */
+body.th-food{--bg:#fffdf8;--line:#f0e8dc;background:#fffdf8;color:#222}
+.th-food .top{background:#fff;color:#222;border-bottom:1px solid #f0e8dc}
+.th-food .brand b{color:#ea580c;font-size:20px;font-weight:800}
+.th-food .brand .logo{border-radius:50%}
+.th-food .hlink,.th-food .cartbtn,.th-food .sbtn{color:#222}
+.th-food .sbar2{background:#fffdf8;padding-top:10px;border-bottom:0}
+.th-food .search{border:1px solid #eee;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.th-food .wrap{padding-top:0}
+.th-food .thhero{height:180px;margin:0 -14px;background:linear-gradient(150deg,#f59e0b,#ea580c)}
+.th-food .zov{bottom:40px}
+.th-food .zov h1{font-size:22px}
+.th-food .thkcard{margin:-26px 2px 0;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:12px 14px}
+.th-food .zkn{font-size:16px;font-weight:700;color:#222}
+.th-food .zkr{font-size:12px;color:#555;margin-top:3px}
+.th-food .zopen{color:#128a3e;font-weight:700}
+.th-food .zclosed{color:#b91c1c;font-weight:700}
+.th-food .zpill{background:#e7f7ec;color:#128a3e;font-size:10px;padding:2px 7px;border-radius:8px}
+.th-food .zpromo2{border-radius:12px;padding:12px;color:#fff;font-weight:700;font-size:14px}
+.th-food .zpromo2.zo{background:#e8720c}
+.th-food .zpromo2.zg{background:#128a3e}
+.th-food .zpromo2 small{font-weight:400;font-size:11px;margin-top:3px}
+.th-food .h{font-size:17px;font-weight:700;color:#222}
+.th-food .seeall{color:#ea580c}
+.th-food .cats{display:flex;overflow-x:auto;gap:14px;scrollbar-width:none;padding-bottom:4px}.th-food .cats::-webkit-scrollbar{display:none}
+.th-food .cats a{flex:none;width:64px;border:0;background:none;padding:0;font-size:11px;color:#333}
+.th-food .cats .catph{width:58px;height:58px;border-radius:50%}
+.th-food .cats .ic{width:58px;height:58px;border-radius:50%;background:#fff3e6;display:grid;place-items:center;font-size:26px}
+.th-food .cats small{display:none}
+.th-food .grid{grid-template-columns:1fr;gap:0}
+.th-food .card{border:0;border-bottom:1px solid #f0e8dc;border-radius:0;background:transparent;padding:14px 2px 26px}
+.th-food .clink{display:grid;grid-template-columns:1fr 104px;column-gap:12px}
+.th-food .card .ph{grid-column:2;grid-row:1/8;width:104px;height:96px;border-radius:12px}
+.th-food .nm,.th-food .rtpill,.th-food .prrow,.th-food .cdesc,.th-food .pbs,.th-food .st,.th-food .vegmark,.th-food .mdl{grid-column:1}
+.th-food .vegmark{display:inline-flex;align-items:center;gap:4px;width:max-content;font-size:9px;font-weight:700;letter-spacing:.4px}
+.th-food .vegmark i{font-style:normal;font-size:8px;line-height:1;border:1.5px solid currentColor;border-radius:3px;padding:2px 2px 1px}
+.th-food .vegmark.veg{color:#128a3e}
+.th-food .vegmark.nveg{color:#a33}
+.th-food .nm{font-size:14px;font-weight:700;color:#222;min-height:0;margin-top:4px}
+.th-food .rtpill{font-size:11px;color:#555}
+.th-food .rtpill small{color:#888}
+.th-food .pr{font-size:14px;font-weight:700;color:#222}
+.th-food .card .off{display:none}
+.th-food .cdesc{margin-top:3px}
+.th-food .qa,.th-food .zstep{position:absolute;top:96px;right:16px;width:76px;margin:0;min-height:0;z-index:2}
+.th-food .qadd,.th-food .zadd{background:#fff;border:1px solid #e8720c;color:#e8720c;font-weight:700;font-size:12px;padding:5px 0;height:auto;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.15);text-transform:uppercase}
+.th-food .qst,.th-food .zst{background:#e8720c;border-radius:8px;height:30px}
+.th-food .zst button{height:30px;width:26px}
+.th-food .wishbtn{top:18px;right:6px;width:28px;height:28px;font-size:15px;background:rgba(255,255,255,.9)}
+.th-food .card .cmpchk{display:none}
+.th-food .gal{border-radius:0;aspect-ratio:4/3;margin:0 -14px}
+.th-food .gal img{object-fit:cover}
+.th-food .info h1{font-size:18px}
+.th-food .bigprice .pr{font-size:19px}
+.th-food .btn{background:#e8720c;color:#fff;border-radius:10px;text-transform:uppercase}
+.th-food .btn.sec{background:#fff3e6;color:#c2410c}
+.th-food .qb,.th-food .qb2{border-radius:8px}
+.th-food .box{background:#fff;border-color:#f0e8dc;border-radius:14px}
+.th-food .offer{background:#fff3e6;border-color:#fed7aa;color:#9a3412;border-radius:12px}
+.th-food .thnav{border-top-color:#f0e8dc}.th-food .thnav a.on{color:#e8720c}
+.th-food .fcart,.th-food .stickcart{background:#e8720c;bottom:calc(72px + env(safe-area-inset-bottom))}
+.th-food .wafab{bottom:calc(76px + env(safe-area-inset-bottom))}
+.th-food #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.th-food .foot{padding-bottom:150px}
+@media(min-width:960px){.th-food .grid{grid-template-columns:1fr 1fr;gap:0 28px}}
