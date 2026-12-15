@@ -1,0 +1,82 @@
+name: Build Dokanly APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || yes | sdkmanager --licenses || true
+
+      - name: Make SDK layout Bubblewrap accepts
+        run: |
+          SDK="$ANDROID_HOME"
+          if [ ! -e "$SDK/tools/bin/sdkmanager" ]; then ln -s "$SDK/cmdline-tools/latest" "$SDK/tools"; fi
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          ls "$SDK/tools/bin/sdkmanager" && echo SDK_LAYOUT_OK
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Configure Bubblewrap JDK and SDK paths
+        run: |
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
+
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > android/dokanly.keystore
+
+      - name: Generate Android project from TWA manifest
+        working-directory: android
+        run: bubblewrap update --skipVersionUpgrade
+
+      - name: Build signed APK
+        working-directory: android
+        env:
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq expect
+          expect -c '
+          set timeout -1
+          spawn bubblewrap build --skipPwaValidation
+          expect "Password for the Key Store:" { send "$env(KEYSTORE_PASS)\r" }
+          expect "Password for the Key:" { send "$env(KEYSTORE_PASS)\r" }
+          expect eof
+          catch wait result
+          exit [lindex $result 3]
+          '
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.ref_name }}"
+          case "$TAG" in v*) ;; *) TAG="v$(node -p "require('./package.json').version")" ;; esac
+          cp android/app-release-signed.apk "Dokanly-$TAG.apk"
+          gh release create "$TAG" "Dokanly-$TAG.apk" --title "Dokanly $TAG APK" --notes "Dokanly $TAG Android APK (TWA). Install on Android phone, then sign up / log in with your shop account." || gh release upload "$TAG" "Dokanly-$TAG.apk" --clobber

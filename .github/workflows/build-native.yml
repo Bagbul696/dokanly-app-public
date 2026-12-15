@@ -1,0 +1,184 @@
+name: Build Dokanly Native App
+
+on:
+  push:
+    paths:
+      - "android-native/**"
+      - ".github/workflows/build-native.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-native:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-native
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read app version
+        working-directory: .
+        run: |
+          VERSION=$(grep -o 'versionName = "[^"]*"' android-native/app/build.gradle.kts | head -1 | cut -d'"' -f2)
+          VERSION_CODE=$(grep -o 'versionCode = [0-9]*' android-native/app/build.gradle.kts | head -1 | grep -o '[0-9]*')
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
+          echo "Building Dokanly v$VERSION (versionCode $VERSION_CODE)"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Generate wrapper if missing
+        run: |
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            gradle wrapper --gradle-version 8.9
+            echo "WRAPPER_GENERATED=1" >> "$GITHUB_ENV"
+          fi
+          chmod +x gradlew
+
+      - name: Commit wrapper back
+        if: env.WRAPPER_GENERATED == '1' && github.event_name == 'push'
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android-native/gradlew android-native/gradlew.bat android-native/gradle/wrapper
+          git commit -m "Add Gradle wrapper for native app [skip ci]" || true
+          git push || true
+
+      - name: Decode signing keystore
+        working-directory: .
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          mkdir -p android-native/app/keystore
+          echo "$KEYSTORE_B64" | base64 -d > android-native/app/keystore/dokanly.keystore
+
+      - name: Build, test, screenshot
+        env:
+          KEYSTORE_FILE: keystore/dokanly.keystore
+          KEYSTORE_PASS: "${{ secrets.KEYSTORE_PASSWORD }}"
+          KEY_ALIAS: dokanly
+          KEY_PASS: "${{ secrets.KEYSTORE_PASSWORD }}"
+        run: |
+          set -o pipefail
+          mkdir -p ci-out
+          {
+            echo "=== UNIT TESTS ==="
+            ./gradlew :app:testDebugUnitTest --stacktrace 2>&1 | tee ci-out/tests.log
+            echo "TESTS_EXIT=$?"
+            echo "=== PAPARAZZI ==="
+            ./gradlew :app:recordPaparazziDebug --stacktrace 2>&1 | tee ci-out/paparazzi.log
+            echo "PAPARAZZI_EXIT=$?"
+            echo "=== RELEASE BUILD ==="
+            ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace 2>&1 | tee ci-out/build.log
+            echo "BUILD_EXIT=$?"
+          } || true
+          APK=app/build/outputs/apk/release/app-release.apk
+          if [ -f "$APK" ]; then
+            cp "$APK" "Dokanly-v$VERSION.apk"
+            sha256sum "Dokanly-v$VERSION.apk" > ci-out/apk-sha256.txt
+            ls -l "Dokanly-v$VERSION.apk" >> ci-out/apk-sha256.txt
+            "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$APK" > ci-out/aapt.txt 2>&1 || true
+            unzip -l "$APK" | grep -E "classes.*dex|AndroidManifest" > ci-out/apk-contents.txt || true
+            echo "APK_OK=1" >> "$GITHUB_ENV"
+          fi
+          find app/src/test/snapshots -name "*.png" 2>/dev/null | sort > ci-out/screenshots.txt || true
+          ls app/build/test-results/testDebugUnitTest/ 2>/dev/null | head > ci-out/test-files.txt || true
+
+      - name: Publish GitHub release
+        if: env.APK_OK == '1'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f android-native/PUBLISH ]; then echo "No PUBLISH marker - skipping release"; exit 0; fi
+          cp "android-native/Dokanly-v$VERSION.apk" "Dokanly-v$VERSION.apk"
+          if [ -f android-native/RELEASE_NOTES.md ]; then
+            gh release create "v$VERSION" "Dokanly-v$VERSION.apk" --title "Dokanly v$VERSION Native App" --notes-file android-native/RELEASE_NOTES.md || gh release upload "v$VERSION" "Dokanly-v$VERSION.apk" --clobber
+          else
+            gh release create "v$VERSION" "Dokanly-v$VERSION.apk" --title "Dokanly v$VERSION Native App" --notes "Dokanly native Android app v$VERSION. Same shop and data as the website. Install over the current Dokanly app, then log in with your shop mobile number and password." || gh release upload "v$VERSION" "Dokanly-v$VERSION.apk" --clobber
+          fi
+          gh release view "v$VERSION" --json assets,url --jq '"release: \(.url)", (.assets[] | "asset: \(.name) \(.size)")' > android-native/ci-out/release-assets.txt || echo "release view failed" > android-native/ci-out/release-assets.txt
+          cat android-native/ci-out/release-assets.txt
+
+      - name: Write CI report
+        if: always()
+        run: |
+          mkdir -p ci-out
+          {
+            echo "# Dokanly native CI run"
+            echo "commit: $GITHUB_SHA"
+            echo "run: $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            echo "date: $(date -u +%FT%TZ)"
+            echo "version: $VERSION (versionCode $VERSION_CODE)"
+            echo ""
+            echo "## Test results"
+            if ls app/build/test-results/testDebugUnitTest/*.xml >/dev/null 2>&1; then
+              grep -h "<testsuite " app/build/test-results/testDebugUnitTest/*.xml | sed -E 's/.*name="([^"]+)".*tests="([0-9]+)".*failures="([0-9]+)".*errors="([0-9]+)".*/\1 tests=\2 failures=\3 errors=\4/'
+            else
+              echo "no test results (compile failed?)"
+            fi
+            echo ""
+            echo "## APK"
+            cat ci-out/apk-sha256.txt 2>/dev/null || echo "no apk"
+            grep -m1 "package:" ci-out/aapt.txt 2>/dev/null || head -3 ci-out/aapt.txt 2>/dev/null || true
+            cat ci-out/apk-contents.txt 2>/dev/null || true
+            echo ""
+            echo "## Release"
+            cat ci-out/release-assets.txt 2>/dev/null || echo "no release info"
+            echo ""
+            echo "## Screenshots"
+            cat ci-out/screenshots.txt 2>/dev/null || echo "none"
+            echo ""
+            echo "## Log tails (errors)"
+            for f in ci-out/tests.log ci-out/paparazzi.log ci-out/build.log; do
+              echo "--- $f ---"
+              grep -E "error:|FAILED|FAILURE|What went wrong|Could not|Unresolved reference|e: " "$f" 2>/dev/null | head -60 || true
+              tail -25 "$f" 2>/dev/null || true
+            done
+          } > ci-out/report.md
+          cat ci-out/report.md
+
+      - name: Publish CI report to ci-native branch
+        if: always()
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/ci-branch && mkdir -p /tmp/ci-branch
+          cp android-native/ci-out/report.md /tmp/ci-branch/report.md
+          mkdir -p /tmp/ci-branch/screenshots
+          find android-native/app/src/test/snapshots -name "*.png" -exec cp {} /tmp/ci-branch/screenshots/ \; 2>/dev/null || true
+          if [ -f "android-native/Dokanly-v$VERSION.apk" ]; then cp "android-native/Dokanly-v$VERSION.apk" "/tmp/ci-branch/Dokanly-v$VERSION.apk"; fi
+          git checkout --orphan ci-native-tmp
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
+          cp -r /tmp/ci-branch/* .
+          git add -A
+          git commit -m "CI report $GITHUB_SHA" || true
+          git push -f origin HEAD:ci-native
+          git checkout main
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dokanly-native-v${{ env.VERSION }}
+          path: |
+            android-native/Dokanly-v${{ env.VERSION }}.apk
+            android-native/ci-out/**
+            android-native/app/build/outputs/bundle/release/*.aab
+            android-native/app/src/test/snapshots/**/*.png

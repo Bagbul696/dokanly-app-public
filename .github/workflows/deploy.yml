@@ -1,0 +1,102 @@
+name: Deploy Dokanly to Cloudflare Pages
+
+# Manual trigger only. After the first successful run, a push trigger on
+# main can be added so every merged change deploys itself.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CF_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}"
+  CF_PAGES_PROJECT: "dokanlyapp"
+  CF_KV_NAMESPACE: "${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}"
+  CF_KV_HASHES_KEY: "dokanly-prod-hashes"
+  LIVE_URL: "https://dokanlyapp.pages.dev"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run full test suite
+        run: npm test
+
+      - name: Fetch production build hashes from Cloudflare KV
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$CF_TOKEN" ]; then
+            echo "CLOUDFLARE_API_TOKEN secret is missing. Add it in repo Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          curl -sS -f -H "Authorization: Bearer $CF_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces/$CF_KV_NAMESPACE/values/$CF_KV_HASHES_KEY" \
+            -o hashes.json
+          node -e '
+            const fs = require("fs");
+            const h = JSON.parse(fs.readFileSync("hashes.json", "utf8"));
+            const ok = (v) => typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
+            if (!ok(h.setup) || !ok(h.backup)) { console.error("KV hashes missing or malformed; refusing to build."); process.exit(1); }
+            console.log("::add-mask::" + h.setup);
+            console.log("::add-mask::" + h.backup);
+            fs.appendFileSync(process.env.GITHUB_ENV, "SETUP_CODE_SHA256=" + h.setup + "\nBACKUP_KEY_SHA256=" + h.backup + "\n");
+            console.log("Production hashes loaded from KV.");
+          '
+          rm -f hashes.json
+
+      - name: Build production worker
+        run: |
+          set -e
+          node tools/build.mjs
+          node -e '
+            const fs = require("fs");
+            const code = fs.readFileSync("site/_worker.js", "utf8");
+            if (!code.includes(process.env.SETUP_CODE_SHA256) || !code.includes(process.env.BACKUP_KEY_SHA256)) {
+              console.error("Production hashes not baked into build; refusing to deploy."); process.exit(1);
+            }
+            const m = code.match(/BUILD_ID = .([0-9a-f]+)./);
+            fs.appendFileSync(process.env.GITHUB_ENV, "BUILD_ID=" + (m ? m[1] : "") + "\n");
+            console.log("Production build OK, build id " + (m ? m[1] : "unknown"));
+          '
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -e
+          curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+            -F "manifest={}" \
+            -F "branch=main" \
+            -F "_worker.js=@site/_worker.js;type=application/javascript+module" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$CF_PAGES_PROJECT/deployments" \
+            -o deploy.json
+          node -e '
+            const d = JSON.parse(require("fs").readFileSync("deploy.json", "utf8"));
+            if (!d.success) { console.error("Deploy failed:", JSON.stringify(d.errors)); process.exit(1); }
+            console.log("Deployment:", d.result.id, d.result.url);
+          '
+
+      - name: Verify live site serves the new build
+        run: |
+          set -e
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$LIVE_URL/")
+            if [ "$code" = "200" ] && curl -s "$LIVE_URL/sw.js" | grep -q "$BUILD_ID"; then
+              echo "Live site verified: HTTP 200, build $BUILD_ID serving."
+              exit 0
+            fi
+            echo "Attempt $i: HTTP $code, build not live yet; waiting..."
+            sleep 15
+          done
+          echo "Live verification failed: new build not detected at $LIVE_URL"
+          exit 1
